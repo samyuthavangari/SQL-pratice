@@ -1,0 +1,20 @@
+-- Find the average salary in each department.
+
+SELECT
+    department_id,
+    AVG(salary) AS average_salary,
+    COUNT(*) AS employee_count
+FROM employees
+GROUP BY department_id
+ORDER BY average_salary DESC;
+
+
+
+-- Find duplicate email addresses.
+
+SELECT
+    email,
+    COUNT(*) AS duplicate_count
+FROM employees
+GROUP BY email
+HAVING COUNT(*) > 1;
