@@ -1,0 +1,15 @@
+-- Problem: Employee Resignation
+-- Find the number of employees in each title
+-- who attained that title between 1990 and 1999
+-- and whose title record ended between 2000 and 2009.
+
+SELECT
+    title,
+    COUNT(DISTINCT emp_no) AS employee_count
+FROM titles
+WHERE from_date >= '1990-01-01'
+  AND from_date <= '1999-12-31'
+  AND to_date >= '2000-01-01'
+  AND to_date <= '2009-12-31'
+GROUP BY title
+ORDER BY employee_count DESC;
